@@ -1,0 +1,100 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Task class (user-defined)
+class Task {
+    private String description;
+    private boolean completed;
+
+    public Task(String description) {
+        this.description = description;
+        this.completed = false;
+    }
+
+    public void markCompleted() {
+        completed = true;
+    }
+
+    public void display(int index) {
+        System.out.println(
+            index + ". " + description +
+            (completed ? " [Done]" : " [Pending]")
+        );
+    }
+}
+
+public class ToDoListApplication {
+    private static ArrayList<Task> tasks = new ArrayList<>();
+    private static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            System.out.println("\n--- To-Do Menu ---");
+            System.out.println("1. Add Task");
+            System.out.println("2. View Tasks");
+            System.out.println("3. Mark Task as Completed");
+            System.out.println("4. Delete Task");
+            System.out.println("5. Exit");
+            System.out.print("Enter choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1 -> addTask();
+                case 2 -> viewTasks();
+                case 3 -> completeTask();
+                case 4 -> deleteTask();
+                case 5 -> System.out.println("Exiting...");
+                default -> System.out.println("Invalid choice");
+            }
+        } while (choice != 5);
+    }
+
+    private static void addTask() {
+        System.out.print("Enter task description: ");
+        String desc = sc.nextLine();
+        tasks.add(new Task(desc));
+        System.out.println("Task added successfully");
+    }
+
+    private static void viewTasks() {
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks available");
+            return;
+        }
+
+        for (int i = 0; i < tasks.size(); i++) {
+            tasks.get(i).display(i + 1);
+        }
+    }
+
+    private static void completeTask() {
+        viewTasks();
+        System.out.print("Enter task number to mark complete: ");
+        int index = sc.nextInt() - 1;
+
+        if (index >= 0 && index < tasks.size()) {
+            tasks.get(index).markCompleted();
+            System.out.println("Task marked as completed");
+        } else {
+            System.out.println("Invalid task number");
+        }
+    }
+
+    private static void deleteTask() {
+        viewTasks();
+        System.out.print("Enter task number to delete: ");
+        int index = sc.nextInt() - 1;
+
+        if (index >= 0 && index < tasks.size()) {
+            tasks.remove(index);
+            System.out.println("Task deleted successfully");
+        } else {
+            System.out.println("Invalid task number");
+        }
+    }
+}
+
